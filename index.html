@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trattoria Girasole — Cuisine italienne à Liège</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFF6E8;
+    --cream-2: #FCEBCF;
+    --tomato: #E1482E;
+    --tomato-dark: #B93521;
+    --basil: #3E6B3A;
+    --basil-dark: #294A26;
+    --sunflower: #F4B93C;
+    --plum: #5A2A34;
+    --ink: #2E1B14;
+    --paper: #FFFDF8;
+    --shadow: rgba(46,27,20,0.18);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'DM Sans', sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    line-height:1.05;
+  }
+
+  .script{
+    font-family:'Caveat', cursive;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Awning stripe divider (signature element) ---------- */
+  .awning{
+    height:34px;
+    width:100%;
+    background: repeating-linear-gradient(
+      75deg,
+      var(--tomato) 0px, var(--tomato) 40px,
+      var(--cream-2) 40px, var(--cream-2) 80px
+    );
+    position:relative;
+  }
+  .awning::after{
+    content:"";
+    position:absolute;
+    bottom:-14px; left:0; right:0;
+    height:16px;
+    background: repeating-linear-gradient(
+      100deg,
+      transparent 0 6px,
+      var(--paper) 6px 30px
+    );
+    -webkit-mask: radial-gradient(circle at 15px 0, transparent 14px, black 15px);
+    mask: radial-gradient(circle at 15px 0, transparent 14px, black 15px);
+    background-size: 30px 16px;
+    background-repeat: repeat-x;
+    opacity:0.001; /* subtle scallop kept minimal, avoid noise */
+  }
+
+  /* ---------- Header / Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:3px solid var(--ink);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.4rem;
+    color:var(--tomato-dark);
+  }
+  .brand svg{ width:34px; height:34px; }
+  nav ul{
+    display:flex; gap:28px; list-style:none; margin:0; padding:0;
+    font-weight:500;
+  }
+  nav ul li a{
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav ul li a::after{
+    content:""; position:absolute; left:0; right:0; bottom:0;
+    height:3px; background:var(--sunflower);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  nav ul li a:hover::after{ transform:scaleX(1); }
+  .nav-cta{
+    background:var(--tomato);
+    color:var(--paper);
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:700;
+    box-shadow:3px 3px 0 var(--ink);
+    border:2px solid var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ink); }
+  .menu-toggle{ display:none; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:90px 28px 70px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(244,185,60,0.35), transparent 45%),
+      radial-gradient(circle at 8% 85%, rgba(62,107,58,0.25), transparent 40%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1120px; margin:0 auto;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:50px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--sunflower);
+    color:var(--ink);
+    font-weight:700;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:7px 14px;
+    border-radius:20px;
+    border:2px solid var(--ink);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    font-weight:900;
+    color:var(--plum);
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .accent{
+    color:var(--tomato);
+    font-style:italic;
+    font-weight:600;
+  }
+  .hero p.lead{
+    font-size:1.15rem;
+    max-width:46ch;
+    margin:22px 0 32px;
+    color:#4a332a;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--tomato);
+    color:var(--paper);
+    padding:15px 28px;
+    border-radius:12px;
+    font-weight:700;
+    border:2px solid var(--ink);
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn-ghost{
+    padding:15px 24px;
+    border-radius:12px;
+    font-weight:700;
+    border:2px solid var(--ink);
+    color:var(--ink);
+    transition:background .15s ease;
+  }
+  .btn-ghost:hover{ background:var(--cream-2); }
+
+  .hero-art{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .plate{
+    width:100%; max-width:380px;
+    filter:drop-shadow(8px 10px 0 var(--shadow));
+  }
+  .sun-badge{
+    position:absolute;
+    top:-18px; right:6px;
+    width:110px; height:110px;
+    animation: spin 22s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce){
+    .sun-badge{ animation:none; }
+  }
+
+  /* ---------- Section basics ---------- */
+  section{ padding:80px 0; }
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 50px;
+  }
+  .section-head .script{
+    color:var(--tomato);
+    font-size:1.6rem;
+    display:block;
+    margin-bottom:4px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 2.8rem);
+    color:var(--plum);
+    font-weight:800;
+  }
+  .section-head p{
+    margin-top:14px;
+    color:#5a4238;
+  }
+
+  /* ---------- Menu ---------- */
+  .menu-tabs{
+    display:flex; justify-content:center; gap:10px; margin-bottom:44px; flex-wrap:wrap;
+  }
+  .menu-tab{
+    padding:10px 20px;
+    border-radius:30px;
+    border:2px solid var(--ink);
+    font-weight:700;
+    cursor:pointer;
+    background:var(--paper);
+    transition:.15s ease;
+  }
+  .menu-tab.active, .menu-tab:hover{
+    background:var(--basil);
+    color:var(--paper);
+  }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:26px 40px;
+  }
+  .menu-item{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding-bottom:16px;
+    border-bottom:2px dotted #c9b79a;
+  }
+  .menu-item h4{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    color:var(--plum);
+    margin:0 0 4px;
+  }
+  .menu-item p{
+    margin:0; color:#6b5646; font-size:0.92rem; max-width:34ch;
+  }
+  .menu-item .price{
+    font-family:'DM Mono', monospace;
+    font-weight:500;
+    color:var(--tomato-dark);
+    white-space:nowrap;
+    font-size:1.05rem;
+  }
+
+  /* ---------- Story ---------- */
+  .story{
+    background:var(--plum);
+    color:var(--cream);
+    position:relative;
+  }
+  .story::before, .story::after{
+    content:"";
+    position:absolute; left:0; right:0; height:34px;
+    background: repeating-linear-gradient(75deg, var(--sunflower) 0 40px, var(--plum) 40px 80px);
+  }
+  .story::before{ top:0; }
+  .story::after{ bottom:0; transform:scaleY(-1); }
+  .story-inner{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;
+    padding:70px 0;
+  }
+  .story h2{ color:var(--sunflower); font-size:clamp(1.9rem,3.6vw,2.6rem); margin-bottom:20px; }
+  .story p{ color:#f1e4d2; line-height:1.7; margin:0 0 16px; }
+  .story-fact{
+    display:flex; gap:16px; margin-top:30px;
+  }
+  .fact{
+    background:rgba(255,255,255,0.08);
+    border:2px solid rgba(255,255,255,0.25);
+    border-radius:14px;
+    padding:16px 18px;
+    flex:1;
+  }
+  .fact strong{ display:block; font-size:1.6rem; font-family:'Fraunces',serif; color:var(--sunflower); }
+  .fact span{ font-size:0.85rem; color:#e6d6bd; }
+
+  /* ---------- Gallery ---------- */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:18px;
+  }
+  .gallery div{
+    aspect-ratio:1;
+    border-radius:16px;
+    border:3px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Caveat', cursive;
+    font-size:1.3rem;
+    color:var(--paper);
+    text-align:center;
+    padding:10px;
+  }
+  .g1{ background:var(--tomato); }
+  .g2{ background:var(--basil); }
+  .g3{ background:var(--sunflower); color:var(--ink); }
+  .g4{ background:var(--plum); }
+
+  /* ---------- Reservation ---------- */
+  .reserve{
+    background:var(--cream-2);
+  }
+  .reserve-box{
+    background:var(--paper);
+    border:3px solid var(--ink);
+    border-radius:22px;
+    box-shadow:8px 8px 0 var(--ink);
+    padding:46px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .reserve h2{ font-size:2rem; color:var(--plum); margin-bottom:14px; }
+  .reserve p{ color:#5a4238; margin-bottom:22px; }
+  .hours{ list-style:none; padding:0; margin:0 0 26px; }
+  .hours li{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed #d8c6a8; font-size:0.95rem; }
+  form{ display:flex; flex-direction:column; gap:14px; }
+  form input, form select{
+    padding:13px 14px;
+    border-radius:10px;
+    border:2px solid var(--ink);
+    font-family:'DM Sans', sans-serif;
+    font-size:0.95rem;
+    background:var(--cream);
+  }
+  form .row{ display:flex; gap:12px; }
+  form .row > *{ flex:1; }
+  form button{
+    background:var(--tomato);
+    color:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:10px;
+    padding:14px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:4px 4px 0 var(--ink);
+    transition:.15s ease;
+  }
+  form button:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    color:#e6d6bd;
+    padding:50px 0 26px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr 0.8fr;
+    gap:40px;
+    margin-bottom:34px;
+  }
+  footer h3{ color:var(--sunflower); font-size:1.2rem; margin-bottom:14px; }
+  footer p, footer a{ color:#cbb692; font-size:0.92rem; line-height:1.8; }
+  footer a:hover{ color:var(--sunflower); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.15);
+    padding-top:20px;
+    font-size:0.82rem;
+    color:#a8926f;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 880px){
+    nav ul{ display:none; }
+    .menu-toggle{ display:block; background:none; border:2px solid var(--ink); border-radius:8px; padding:8px 12px; font-size:1.1rem; cursor:pointer; }
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; max-width:280px; margin:0 auto; }
+    .menu-grid{ grid-template-columns:1fr; }
+    .story-inner{ grid-template-columns:1fr; }
+    .gallery{ grid-template-columns:repeat(2,1fr); }
+    .reserve-box{ grid-template-columns:1fr; padding:30px; }
+    .footer-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="10" fill="#E1482E"/>
+        <g fill="#F4B93C">
+          <ellipse cx="32" cy="10" rx="5" ry="10"/>
+          <ellipse cx="32" cy="54" rx="5" ry="10"/>
+          <ellipse cx="10" cy="32" rx="10" ry="5"/>
+          <ellipse cx="54" cy="32" rx="10" ry="5"/>
+          <ellipse cx="16" cy="16" rx="5" ry="9" transform="rotate(45 16 16)"/>
+          <ellipse cx="48" cy="48" rx="5" ry="9" transform="rotate(45 48 48)"/>
+          <ellipse cx="48" cy="16" rx="5" ry="9" transform="rotate(-45 48 16)"/>
+          <ellipse cx="16" cy="48" rx="5" ry="9" transform="rotate(-45 16 48)"/>
+        </g>
+      </svg>
+      Trattoria Girasole
+    </div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#histoire">Notre histoire</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#reservation">Horaires</a></li>
+    </ul>
+    <a class="nav-cta" href="#reservation">Réserver</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">🍝 Cuisine italienne faite maison</span>
+      <h1>Là où chaque assiette <span class="accent">chante le soleil</span> de l'Italie</h1>
+      <p class="lead">Pâtes fraîches, tomates gorgées de soleil et recettes de famille : bienvenue chez Girasole, votre trattoria conviviale et pleine de couleurs.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#reservation">Réserver une table</a>
+        <a class="btn-ghost" href="#menu">Voir le menu</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="sun-badge" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="#F4B93C">
+          <circle cx="50" cy="50" r="14" fill="#E1482E"/>
+          <g>
+            <ellipse cx="50" cy="12" rx="7" ry="14"/>
+            <ellipse cx="50" cy="88" rx="7" ry="14"/>
+            <ellipse cx="12" cy="50" rx="14" ry="7"/>
+            <ellipse cx="88" cy="50" rx="14" ry="7"/>
+            <ellipse cx="22" cy="22" rx="7" ry="13" transform="rotate(45 22 22)"/>
+            <ellipse cx="78" cy="78" rx="7" ry="13" transform="rotate(45 78 78)"/>
+            <ellipse cx="78" cy="22" rx="7" ry="13" transform="rotate(-45 78 22)"/>
+            <ellipse cx="22" cy="78" rx="7" ry="13" transform="rotate(-45 22 78)"/>
+          </g>
+        </g>
+      </svg>
+      <svg class="plate" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Assiette de pâtes illustrée">
+        <circle cx="200" cy="200" r="190" fill="#FFFDF8" stroke="#2E1B14" stroke-width="4"/>
+        <circle cx="200" cy="200" r="150" fill="#FCEBCF" stroke="#2E1B14" stroke-width="3"/>
+        <path d="M110 230 Q150 150 200 220 Q250 150 290 230 Q260 260 200 250 Q140 260 110 230Z" fill="#F4B93C" stroke="#2E1B14" stroke-width="3"/>
+        <circle cx="150" cy="190" r="14" fill="#E1482E" stroke="#2E1B14" stroke-width="2"/>
+        <circle cx="230" cy="180" r="10" fill="#E1482E" stroke="#2E1B14" stroke-width="2"/>
+        <circle cx="260" cy="220" r="12" fill="#E1482E" stroke="#2E1B14" stroke-width="2"/>
+        <circle cx="190" cy="240" r="8" fill="#3E6B3A" stroke="#2E1B14" stroke-width="2"/>
+        <circle cx="150" cy="230" r="6" fill="#3E6B3A" stroke="#2E1B14" stroke-width="2"/>
+        <circle cx="240" cy="200" r="6" fill="#3E6B3A" stroke="#2E1B14" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="awning"></div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="script">Il nostro menu</span>
+      <h2>Un menu simple, des produits sincères</h2>
+      <p>Nos pâtes sont pétries chaque matin, nos sauces mijotent lentement et nos desserts se dégustent sans compter les calories.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <div class="menu-tab active">Antipasti</div>
+      <div class="menu-tab">Pasta</div>
+      <div class="menu-tab">Dolci</div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div>
+          <h4>Bruschetta al Pomodoro</h4>
+          <p>Pain grillé, tomates confites, basilic frais, huile d'olive vierge.</p>
+        </div>
+        <span class="price">7 €</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h4>Burrata Pugliese</h4>
+          <p>Burrata crémeuse, roquette, tomates cerises, pesto maison.</p>
+        </div>
+        <span class="price">12 €</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h4>Tagliatelle al Ragù</h4>
+          <p>Pâtes fraîches, ragù mijoté 6 heures, parmesan affiné 24 mois.</p>
+        </div>
+        <span class="price">16 €</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h4>Risotto ai Funghi</h4>
+          <p>Riz Carnaroli, champignons de saison, mascarpone, thym.</p>
+        </div>
+        <span class="price">17 €</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h4>Tiramisu della Nonna</h4>
+          <p>La recette secrète de grand-mère Girasole, café et mascarpone.</p>
+        </div>
+        <span class="price">8 €</span>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h4>Panna Cotta ai Frutti</h4>
+          <p>Crème onctueuse à la vanille, coulis de fruits rouges maison.</p>
+        </div>
+        <span class="price">7,5 €</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="histoire">
+  <div class="wrap story-inner">
+    <div>
+      <svg viewBox="0 0 300 300" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="150" cy="150" r="130" fill="#3E6B3A"/>
+        <circle cx="150" cy="150" r="130" fill="none" stroke="#F4B93C" stroke-width="6" stroke-dasharray="4 10"/>
+        <text x="150" y="140" text-anchor="middle" font-family="Caveat, cursive" font-size="34" fill="#FFF6E8">Fatto con</text>
+        <text x="150" y="180" text-anchor="middle" font-family="Caveat, cursive" font-size="34" fill="#F4B93C">amore ♥</text>
+      </svg>
+    </div>
+    <div>
+      <span class="script" style="color:var(--sunflower); font-size:1.5rem;">La nostra storia</span>
+      <h2>Une histoire de famille, transmise à table</h2>
+      <p>Tout a commencé dans la cuisine de Nonna Girasole, où chaque dimanche rassemblait trois générations autour d'une même nappe. En 2009, ses petits-enfants ont voulu partager cette chaleur avec tout le quartier.</p>
+      <p>Aujourd'hui, la trattoria garde ce même esprit : des recettes transmises, jamais figées, et une salle où l'on rit fort et où l'on repart le ventre plein.</p>
+      <div class="story-fact">
+        <div class="fact"><strong>2009</strong><span>Année d'ouverture</span></div>
+        <div class="fact"><strong>100%</strong><span>Pâtes faites maison</span></div>
+        <div class="fact"><strong>3</strong><span>Générations aux fourneaux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="awning"></div>
+
+<section id="galerie">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="script">Un aperçu</span>
+      <h2>L'ambiance chez Girasole</h2>
+      <p>Des couleurs franches, des tables partagées et une cuisine ouverte sur la salle.</p>
+    </div>
+    <div class="gallery">
+      <div class="g1">La salle<br>colorée</div>
+      <div class="g2">Le potager<br>du chef</div>
+      <div class="g3">Pâtes faites<br>minute</div>
+      <div class="g4">La terrasse<br>d'été</div>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reservation">
+  <div class="wrap">
+    <div class="reserve-box">
+      <div>
+        <h2>Réservez votre table</h2>
+        <p>Une envie de dolce vita ce soir ? Laissez-nous vous garder une place au soleil.</p>
+        <ul class="hours">
+          <li><span>Mardi – Vendredi</span><span>12h–14h · 19h–22h30</span></li>
+          <li><span>Samedi</span><span>12h–15h · 19h–23h</span></li>
+          <li><span>Dimanche</span><span>12h–15h</span></li>
+          <li><span>Lundi</span><span>Fermé</span></li>
+        </ul>
+      </div>
+      <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('confirm-msg').style.display='block';">
+        <div class="row">
+          <input type="text" placeholder="Prénom" required>
+          <input type="text" placeholder="Nom" required>
+        </div>
+        <div class="row">
+          <input type="date" required>
+          <select required>
+            <option value="" disabled selected>Heure</option>
+            <option>12h00</option>
+            <option>12h30</option>
+            <option>19h00</option>
+            <option>19h30</option>
+            <option>20h00</option>
+            <option>20h30</option>
+          </select>
+        </div>
+        <div class="row">
+          <input type="number" min="1" max="12" placeholder="Nombre de convives" required>
+          <input type="tel" placeholder="Téléphone" required>
+        </div>
+        <button type="submit">Confirmer la réservation</button>
+        <p id="confirm-msg" style="display:none; color:var(--basil-dark); font-weight:700; text-align:center; margin:0;">Grazie ! Votre demande a bien été envoyée. 🌻</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Trattoria Girasole</h3>
+        <p>12 rue des Tournesols<br>4000 Liège, Belgique</p>
+        <p>+32 4 000 00 00<br>ciao@girasole-trattoria.be</p>
+      </div>
+      <div>
+        <h3>Liens</h3>
+        <p><a href="#menu">Menu</a></p>
+        <p><a href="#histoire">Notre histoire</a></p>
+        <p><a href="#galerie">Galerie</a></p>
+        <p><a href="#reservation">Réservation</a></p>
+      </div>
+      <div>
+        <h3>Suivez-nous</h3>
+        <p><a href="#">Instagram</a></p>
+        <p><a href="#">Facebook</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Trattoria Girasole. Tous droits réservés.</span>
+      <span>Site create by Andreï Barannikov</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Simple menu-tab visual toggle (décoratif, la carte complète reste affichée)
+  document.querySelectorAll('.menu-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
